@@ -138,13 +138,13 @@ Before centralized inbound email inspection was introduced, malicious attachment
 
 To reduce the risk of malicious file delivery, I implemented Check Point MTA and integrated it with the existing email infrastructure.
 
-Inbound email architecture:
-
-Internet → Postfix → Check Point MTA → Microsoft Exchange.
+Inbound email reaches the Check Point gateway through Postfix. For attachments selected for emulation, the gateway sends the file to the Threat Emulation cloud sandbox and waits for the verdict. If the checks pass, the gateway forwards the email with its attachment to Microsoft Exchange.
 
 ```mermaid
 flowchart LR
-    A["Internet / SMTP"] --> B["Postfix Mail Relay"] --> C["Check Point MTA: Anti-Virus / Threat Emulation / File Type Filtering"] --> D["Microsoft Exchange"]
+    IN["Internet"] -->|SMTP via Postfix| MTA["Check Point MTA"]
+    MTA -->|If approved| EX["Microsoft Exchange"]
+    MTA <-.->|Attachment / verdict| TE["Threat Emulation<br/>Cloud sandbox"]
 ```
 
 The implementation included:

@@ -142,13 +142,13 @@ flowchart TB
 
 Для снижения риска доставки вредоносных файлов был внедрён Check Point MTA с интеграцией в существующую почтовую инфраструктуру.
 
-Архитектура обработки входящей почты:
-
-Internet → Postfix → Check Point MTA → Microsoft Exchange.
+Входящая почта поступает на шлюз Check Point через Postfix. Для проверки в Threat Emulation шлюз отправляет вложение в облачную песочницу и ждёт вердикта. Если письмо проходит проверки, шлюз передаёт его вместе с вложением в Microsoft Exchange.
 
 ```mermaid
 flowchart LR
-    A["Internet / SMTP"] --> B["Postfix Mail Relay"] --> C["Check Point MTA: Anti-Virus / Threat Emulation / File Type Filtering"] --> D["Microsoft Exchange"]
+    IN["Интернет"] -->|SMTP через Postfix| MTA["Check Point MTA"]
+    MTA -->|Проверка пройдена| EX["Microsoft Exchange"]
+    MTA <-.->|Вложение / вердикт| TE["Threat Emulation<br/>Облачная песочница"]
 ```
 
 В рамках проекта были реализованы:
