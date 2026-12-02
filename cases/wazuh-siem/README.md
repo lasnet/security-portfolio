@@ -26,20 +26,7 @@ The project started in Q1 2024. The initial rollout took approximately six month
 
 The system runs on two servers, with Wazuh Manager and Dashboard on one server and Wazuh Indexer on a separate server.
 
-```mermaid
-flowchart LR
-    Agents["250 Windows and Linux agents"] --> Manager
-    Syslog["45 external syslog sources"] --> Manager
-    subgraph Server1["Server 1"]
-        Manager["Wazuh Manager"]
-        Dashboard["Wazuh Dashboard"]
-    end
-    subgraph Server2["Server 2"]
-        Indexer["Wazuh Indexer"]
-    end
-    Manager --> Indexer
-    Dashboard --> Indexer
-```
+![Wazuh architecture. 250 agents and 45 external syslog sources feed the Manager on Server 1. The Manager sends alerts to the Indexer on Server 2, and the Dashboard on Server 1 queries it.](assets/wazuh-architecture.en.svg)
 
 As of November 2026, the platform monitors:
 

@@ -26,20 +26,7 @@
 
 На одном сервере работают Wazuh Manager и Dashboard, на отдельном сервере — Wazuh Indexer.
 
-```mermaid
-flowchart LR
-    Agents["250 агентов Windows и Linux"] --> Manager
-    Syslog["45 внешних syslog-источников"] --> Manager
-    subgraph Server1["Сервер 1"]
-        Manager["Wazuh Manager"]
-        Dashboard["Wazuh Dashboard"]
-    end
-    subgraph Server2["Сервер 2"]
-        Indexer["Wazuh Indexer"]
-    end
-    Manager --> Indexer
-    Dashboard --> Indexer
-```
+![Архитектура Wazuh. 250 агентов и 45 внешних syslog-источников передают журналы в Manager на сервере 1. Manager отправляет алерты в Indexer на сервере 2, а Dashboard на сервере 1 запрашивает их из Indexer.](assets/wazuh-architecture.ru.svg)
 
 По состоянию на ноябрь 2026 года система обеспечивает мониторинг:
 

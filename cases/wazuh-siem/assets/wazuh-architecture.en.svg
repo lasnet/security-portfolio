@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="362" viewBox="0 0 760 362" xml:lang="en" role="img" aria-labelledby="title description">
+  <title id="title">Enterprise Wazuh SIEM architecture</title>
+  <desc id="description">250 Wazuh agents and 45 external syslog sources send logs to Wazuh Manager. The Manager and Dashboard run on Server 1. The Manager sends alerts to the Indexer on Server 2, and the Dashboard queries the Indexer.</desc>
+  <style>
+    .canvas { fill: #ffffff; }
+    .source { fill: #f2f4f6; }
+    .component { fill: #edf3fb; }
+    .icon-back { fill: #dce9f8; }
+    .icon { fill: none; stroke: #24588d; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .heading, .detail { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .heading { fill: #182433; font-size: 17px; font-weight: 600; }
+    .detail { fill: #3f4e60; font-size: 14px; }
+    .rule { stroke: #d9dfe7; }
+    .flow, .query { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .flow { stroke: #3678bb; }
+    .query { stroke: #627285; }
+    .dashed { stroke-dasharray: 3 4; }
+    @media (prefers-color-scheme: dark) {
+      .canvas { fill: #0d1117; }
+      .source { fill: #1b222b; }
+      .component { fill: #1a2737; }
+      .icon-back { fill: #233750; }
+      .icon { stroke: #acd0f9; }
+      .heading { fill: #eff4fa; }
+      .detail { fill: #c3cdd9; }
+      .rule { stroke: #313b48; }
+      .flow { stroke: #83bafb; }
+      .query { stroke: #a5b3c3; }
+    }
+  </style>
+  <rect class="canvas" width="760" height="362" rx="12"/>
+  <text class="heading" x="10" y="24">Event sources</text>
+  <path class="rule" d="M134 19H750"/>
+  <text class="heading" x="10" y="144">Server 1</text>
+  <text class="heading" x="10" y="265">Server 2</text>
+  <g class="flow">
+    <path d="M193 116v37m375-37v7q0 10-10 10H193m-4 16 4 4 4-4"/>
+    <path d="M193 237v37m-4-4 4 4 4-4"/>
+  </g>
+  <g class="query">
+    <path class="dashed" d="M568 237v34"/>
+    <path d="m564 270 4 4 4-4"/>
+  </g>
+  <text class="detail" x="205" y="260">Alerts</text>
+  <text class="detail" x="580" y="260">Search queries</text>
+  <g transform="translate(10 38)">
+    <rect class="source" width="365" height="73" rx="10"/>
+    <rect class="icon-back" x="14" y="16" width="41" height="41" rx="10"/>
+    <g class="icon" transform="translate(23 25)"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M12 16.5v4m-4 0h8"/></g>
+    <text class="heading" x="68" y="30">250 Wazuh agents</text>
+    <text class="detail" x="68" y="52">Collect logs on Windows and Linux.</text>
+  </g>
+  <g transform="translate(385 38)">
+    <rect class="source" width="365" height="73" rx="10"/>
+    <rect class="icon-back" x="14" y="16" width="41" height="41" rx="10"/>
+    <g class="icon" transform="translate(23 25)"><rect x="9" y="2" width="6" height="6" rx="1.3"/><rect x="2" y="16" width="6" height="6" rx="1.3"/><rect x="16" y="16" width="6" height="6" rx="1.3"/><path d="M12 8v4m-7 4v-4h14v4"/></g>
+    <text class="heading" x="68" y="23">45 external syslog sources</text>
+    <text class="detail" x="68" y="45">Forward logs from network and</text>
+    <text class="detail" x="68" y="62">security devices.</text>
+  </g>
+  <g transform="translate(10 159)">
+    <rect class="component" width="365" height="73" rx="10"/>
+    <rect class="icon-back" x="14" y="16" width="41" height="41" rx="10"/>
+    <g class="icon" transform="translate(23 25)"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4m4-3h10"/></g>
+    <text class="heading" x="68" y="23">Wazuh Manager</text>
+    <text class="detail" x="68" y="45">Decodes events, applies rules, and</text>
+    <text class="detail" x="68" y="62">generates alerts.</text>
+  </g>
+  <g transform="translate(385 159)">
+    <rect class="component" width="365" height="73" rx="10"/>
+    <rect class="icon-back" x="14" y="16" width="41" height="41" rx="10"/>
+    <g class="icon" transform="translate(23 25)"><rect x="3" y="3" width="7" height="9" rx="1.3"/><rect x="14" y="3" width="7" height="5" rx="1.3"/><rect x="3" y="16" width="7" height="5" rx="1.3"/><rect x="14" y="12" width="7" height="9" rx="1.3"/></g>
+    <text class="heading" x="68" y="30">Wazuh Dashboard</text>
+    <text class="detail" x="68" y="52">Searches and visualizes indexed alerts.</text>
+  </g>
+  <g transform="translate(10 280)">
+    <rect class="component" width="740" height="73" rx="10"/>
+    <rect class="icon-back" x="14" y="16" width="41" height="41" rx="10"/>
+    <g class="icon" transform="translate(23 25)"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5v-13m-17 6.5c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5"/></g>
+    <text class="heading" x="68" y="30">Wazuh Indexer</text>
+    <text class="detail" x="68" y="52">Indexes and stores alerts for search and analysis.</text>
+  </g>
+</svg>
